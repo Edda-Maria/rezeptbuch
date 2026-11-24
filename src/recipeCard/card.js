@@ -1,4 +1,6 @@
 import { cookingIcon, bakingIcon } from "../icons.js";
+import { openLightbox } from "../lightbox.js";
+
 export function renderRecipes(recipes) {
   const recipeList = document.querySelector("#recipes");
 
@@ -47,10 +49,9 @@ function createRecipeCard(recipe) {
   return card;
 }
 
-export function renderRecipeLightbox(recipe, activeTab = "details") {
-  if (activeTab === "ingredients") {
-    showIngredients(recipe);
-  } else {
-    showDetails(recipe);
-  }
+function renderRecipeLightbox(recipe) {
+  openLightbox(`
+    <h2>${recipe.name}</h2>
+    <p>${recipe.instructions}</p>
+  `);
 }

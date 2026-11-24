@@ -4,6 +4,11 @@
   padding: 1rem;
   margin: 1rem;
   background-color: var(--bg-secondary);
+  border: 0.1rem solid var(--accent-color);
+  border-radius: 1rem;
+  gap: 1rem;
+  align-items: center;
+  cursor: pointer;
 }
 .recipe-placeholder svg {
   width: 3rem;
@@ -16,13 +21,7 @@
 .recipe-card.baking .recipe-placeholder svg {
   color: var(--baking-color);
 }
-.recipe-card {
-  border: 0.1rem solid var(--accent-color);
-  border-radius: 1rem;
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-}
+
 .recipe-card.cooking {
   border-left: 0.3rem solid var(--cooking-color);
 }
@@ -47,6 +46,7 @@
   border-radius: 1rem;
   padding: 0.25rem;
   background-color: var(--bg-secondary);
+  cursor: pointer;
 }
 .recipe-card.baking .ingredients-btn {
   border: 0.1rem solid var(--baking-color);
@@ -62,4 +62,16 @@
 }
 .recipe-content h3 {
   margin: 0;
+}
+.lightbox-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
 }
