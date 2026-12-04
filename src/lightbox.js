@@ -4,13 +4,13 @@ function handleEscape(event) {
   }
 }
 
-export function openLightbox(content) {
+export function openLightbox(content, recipeCategory) {
   const container = document.querySelector("#lightbox-container");
 
   container.innerHTML = `
     <div class="lightbox-overlay">
-          <div class="lightbox-content">
-            <div class="lightbox-header"></div>
+      <div class="lightbox-content ${recipeCategory}">
+            <div class="lightbox-header">
              <button class="back-btn">
                 ← Hauptgerichte
               </button>

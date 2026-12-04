@@ -87,7 +87,6 @@ label:has(+ :optional)::after {
 
 .form-fields {
   width: 100%;
-  box-sizing: border-box;
   padding: 0.5rem 0.75rem;
   border: 0.1rem solid var(--accent-color);
   border-radius: 0.75rem;

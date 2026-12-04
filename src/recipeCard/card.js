@@ -21,15 +21,66 @@ function renderImage(recipe, categoryIcon) {
     : `<div class="recipe-placeholder">${categoryIcon}</div>`;
 }
 
+function renderRecipeLightbox(recipe, activeTab = "instructions") {
+  const categoryIcon = recipe.category === "cooking" ? cookingIcon : bakingIcon;
+
+  openLightbox(
+    `
+    <article>
+    <section class="recipe-header">
+      <div class="recipe-title">
+        <h2>${recipe.name}</h2>
+      </div>
+      <div class="recipe-visual">
+        ${renderImage(recipe, categoryIcon)}
+      </div>
+    </section>
+    <section class="recipe-meta">
+        ${renderField("Zeit", recipe.time)}
+        ${renderField("Portionen", recipe.servings)}
+        ${renderField("Backform", recipe.bakingShape)}
+        ${renderField("Durchmesser", recipe.diameter)}
+        ${renderField("Länge", recipe.length)}
+        ${renderField("Breite", recipe.width)}
+        ${renderField("Stückzahl", recipe.pieces)}
+    </section>
+    <section class="recipe-tabs">
+    <button
+  class="tab-btn ingredients ${activeTab === "ingredients" ? "active" : ""}"
+>
+  Zutaten
+</button>
+<button
+  class="tab-btn instructions ${activeTab === "instructions" ? "active" : ""}"
+>
+  Zubereitung
+</button>
+</section>
+<section class=" recipe-tab-container">
+${activeTab === "ingredients" ? recipe.ingredients : recipe.instructions}
+  </section>
+    </article>
+  `,
+    recipe.category,
+  );
+  const ingredientsTab = document.querySelector(".ingredients");
+
+  const instructionsTab = document.querySelector(".instructions");
+
+  ingredientsTab?.addEventListener("click", () => {
+    renderRecipeLightbox(recipe, "ingredients");
+  });
+  instructionsTab?.addEventListener("click", () => {
+    renderRecipeLightbox(recipe, "instructions");
+  });
+}
+
 function createRecipeCard(recipe) {
   const card = document.createElement("li");
   const categoryIcon = recipe.category === "cooking" ? cookingIcon : bakingIcon;
-  card.addEventListener("click", () => {
-    renderRecipeLightbox(recipe);
-  });
 
   card.innerHTML = `
-  <div class="recipe-card ${recipe.category}">
+  <article class="recipe-card ${recipe.category}">
     <div class="recipe-content">
      <h3>${recipe.name}</h3>
      <p> ${renderField("Zubereitungszeit", recipe.time)}</p>
@@ -38,8 +89,11 @@ function createRecipeCard(recipe) {
       ${renderImage(recipe, categoryIcon)}
       <button class="ingredients-btn">Zutaten</button>
 
-    </div>
+    </article>
   `;
+  card.addEventListener("click", () => {
+    renderRecipeLightbox(recipe);
+  });
 
   const ingredients = card.querySelector(".ingredients-btn");
   ingredients.addEventListener("click", (event) => {
@@ -47,11 +101,4 @@ function createRecipeCard(recipe) {
     renderRecipeLightbox(recipe, "ingredients");
   });
   return card;
-}
-
-function renderRecipeLightbox(recipe) {
-  openLightbox(`
-    <h2>${recipe.name}</h2>
-    <p>${recipe.instructions}</p>
-  `);
 }
