@@ -96,6 +96,9 @@ function createRecipeCard(recipe) {
     renderRecipeLightbox(recipe);
   });
   card.addEventListener("keydown", (event) => {
+    if (event.target !== card) {
+      return;
+    }
     if (event.key === "Enter") {
       renderRecipeLightbox(recipe);
     }
