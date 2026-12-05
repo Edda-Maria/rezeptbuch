@@ -88,6 +88,8 @@
   width: 90%;
   background: var(--bg-secondary);
   border-radius: 1rem;
+  max-height: 90vh;
+  overflow-y: auto;
 }
 .recipe-header {
   display: flex;

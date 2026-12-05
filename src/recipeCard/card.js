@@ -77,6 +77,7 @@ ${activeTab === "ingredients" ? recipe.ingredients : recipe.instructions}
 
 function createRecipeCard(recipe) {
   const card = document.createElement("li");
+  card.tabIndex = 0;
   const categoryIcon = recipe.category === "cooking" ? cookingIcon : bakingIcon;
 
   card.innerHTML = `
@@ -93,6 +94,11 @@ function createRecipeCard(recipe) {
   `;
   card.addEventListener("click", () => {
     renderRecipeLightbox(recipe);
+  });
+  card.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      renderRecipeLightbox(recipe);
+    }
   });
 
   const ingredients = card.querySelector(".ingredients-btn");
