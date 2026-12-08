@@ -1,9 +1,22 @@
+let firstElement;
+let lastElement;
+
 function handleEscape(event) {
   if (event.key === "Escape") {
     closeLightbox();
   }
 }
-
+function handleFocusTrap(event) {
+  if (event.key === "Tab") {
+    if (event.shiftKey && document.activeElement === firstElement) {
+      lastElement.focus();
+      event.preventDefault();
+    } else if (!event.shiftKey && document.activeElement === lastElement) {
+      firstElement.focus();
+      event.preventDefault();
+    }
+  }
+}
 export function openLightbox(content, recipeCategory) {
   const container = document.querySelector("#lightbox-container");
 
@@ -33,6 +46,9 @@ export function openLightbox(content, recipeCategory) {
   backBtn.focus();
   const overlay = container.querySelector(".lightbox-overlay");
   const closeBtn = container.querySelector(".close-btn");
+  const focusableElements = container.querySelectorAll("button");
+  firstElement = focusableElements[0];
+  lastElement = focusableElements[focusableElements.length - 1];
   closeBtn.addEventListener("click", closeLightbox);
   overlay.addEventListener("click", (event) => {
     if (event.target === overlay) {
@@ -40,6 +56,7 @@ export function openLightbox(content, recipeCategory) {
     }
   });
   document.addEventListener("keydown", handleEscape);
+  document.addEventListener("keydown", handleFocusTrap);
 
   container.classList.remove("hidden");
 }
@@ -50,4 +67,5 @@ function closeLightbox() {
   container.innerHTML = "";
   document.body.style.overflow = "";
   document.removeEventListener("keydown", handleEscape);
+  document.removeEventListener("keydown", handleFocusTrap);
 }
