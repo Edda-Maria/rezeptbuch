@@ -1,4 +1,12 @@
-import { cookingIcon, bakingIcon } from "../icons.js";
+import {
+  cookingIcon,
+  bakingIcon,
+  iconServings,
+  iconShapePieces,
+  iconShapeRound,
+  iconShapeSquare,
+  iconTime,
+} from "../icons.js";
 import { openLightbox } from "../lightbox.js";
 
 export function renderRecipes(recipes) {
@@ -36,12 +44,19 @@ function renderRecipeLightbox(recipe, activeTab = "instructions") {
       </div>
     </section>
     <section class="recipe-meta">
-        ${renderField("Zeit", recipe.time)}
-        ${renderField("Portionen", recipe.servings)}
-        ${renderField("Durchmesser", recipe.diameter)}
-        ${renderField("Länge", recipe.length)}
-        ${renderField("Breite", recipe.width)}
-        ${renderField("Stückzahl", recipe.pieces)}
+      ${recipe.time ? `<p aria-label="Zubereitungszeit ${recipe.time} Minuten"><span class="meta-icon">${iconTime}</span> ${recipe.time} min</p>` : ""}
+      ${recipe.servings ? `<p aria-label="Portionen ${recipe.servings} Personen"><span class="meta-icon">${iconServings}</span> ${recipe.servings} Personen</p>` : ""}
+      ${recipe.diameter ? `<p aria-label="Durchmesser Runde Backform ${recipe.diameter} Zentimeter"><span class="meta-icon">${iconShapeRound}</span> ${recipe.diameter} cm</p>` : ""}
+      ${
+        recipe.length && recipe.width
+          ? `<p aria-label="Länge Eckige Backform ${recipe.length} mal Breite ${recipe.width} Zentimeter">
+        <span class="meta-icon">${iconShapeSquare}</span>
+        ${recipe.length} × ${recipe.width} cm
+
+        </p>`
+          : ""
+      }
+      ${recipe.pieces ? `<p aria-label="Gebäck Menge"><span class="meta-icon">${iconShapePieces}</span> ${recipe.pieces} Stück</p>` : ""}
     </section>
     <section class="recipe-tabs">
       <button
@@ -81,7 +96,8 @@ function createRecipeCard(recipe) {
   <article class="recipe-card ${recipe.category}">
     <div class="recipe-content">
      <h3>${recipe.name}</h3>
-     <p> ${renderField("Zubereitungszeit", recipe.time)}</p>
+     <div class="recipe-meta">
+        ${recipe.time ? `<p aria-label="Zubereitungszeit ${recipe.time} Minuten"><span class="meta-icon">${iconTime}</span> ${recipe.time} min</p>` : ""}</div>
     </div>
     <div class="recipe-media">
       ${renderImage(recipe, categoryIcon)}
