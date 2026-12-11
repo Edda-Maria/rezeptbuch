@@ -267,3 +267,124 @@ export const dividerFloral = `
 </g>
 </svg>
 `;
+
+export const iconTime = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/>
+  <path d="M12 12V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <path d="M12 12L15 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+</svg>`;
+
+export const iconServings = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="2"/>
+  <circle cx="16" cy="9" r="2.5" stroke="currentColor" stroke-width="2"/>
+  <path d="M4 18c0-3 2-5 5-5s5 2 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <path d="M13 18c0-2 1.5-4 4-4s4 2 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+</svg>`;
+
+export const iconShapeRound = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <circle cx="12" cy="9" r="6"
+          stroke="currentColor"
+          stroke-width="2"/>
+
+  <path d="M6 19H18"
+        stroke="currentColor"
+        stroke-width="1"
+        stroke-linecap="round"/>
+
+  <path d="M6 17V21"
+        stroke="currentColor"
+        stroke-width="1"
+        stroke-linecap="round"/>
+
+  <path d="M18 17V21"
+        stroke="currentColor"
+        stroke-width="1"
+        stroke-linecap="round"/>
+</svg>`;
+
+export const iconShapeSquare = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+
+  <rect
+    x="8"
+    y="4"
+    width="11"
+    height="7"
+    rx="1"
+    stroke="currentColor"
+    stroke-width="2"
+  />
+
+  <path
+    d="M3 4V11"
+    stroke="currentColor"
+    stroke-width="1"
+    stroke-linecap="round"
+  />
+
+  <path
+    d="M2 4H4"
+    stroke="currentColor"
+    stroke-width="1"
+    stroke-linecap="round"
+  />
+
+  <path
+    d="M2 11H4"
+    stroke="currentColor"
+    stroke-width="1"
+    stroke-linecap="round"
+  />
+
+  <path
+    d="M8 16H19"
+    stroke="currentColor"
+    stroke-width="1"
+    stroke-linecap="round"
+  />
+
+  <path
+    d="M8 15V17"
+    stroke="currentColor"
+    stroke-width="1"
+    stroke-linecap="round"
+  />
+
+  <path
+    d="M19 15V17"
+    stroke="currentColor"
+    stroke-width="1"
+    stroke-linecap="round"
+  />
+
+</svg>`;
+
+export const iconShapePieces = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+
+  <circle cx="4" cy="9" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="20" cy="9" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+
+  <circle cx="8" cy="16" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="16" cy="16" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+
+  <circle cx="3.0" cy="8.1" r="0.22" fill="currentColor"/>
+  <circle cx="4.8" cy="9.0" r="0.22" fill="currentColor"/>
+  <circle cx="3.8" cy="10.2" r="0.22" fill="currentColor"/>
+
+  <circle cx="11.0" cy="8.2" r="0.22" fill="currentColor"/>
+  <circle cx="13.0" cy="8.9" r="0.22" fill="currentColor"/>
+  <circle cx="12.1" cy="10.2" r="0.22" fill="currentColor"/>
+
+  <circle cx="19.1" cy="8.4" r="0.22" fill="currentColor"/>
+  <circle cx="20.8" cy="9.3" r="0.22" fill="currentColor"/>
+  <circle cx="19.8" cy="10.1" r="0.22" fill="currentColor"/>
+
+  <circle cx="7.1" cy="15.0" r="0.22" fill="currentColor"/>
+  <circle cx="8.8" cy="15.8" r="0.22" fill="currentColor"/>
+  <circle cx="7.7" cy="17.0" r="0.22" fill="currentColor"/>
+
+  <circle cx="15.0" cy="15.1" r="0.22" fill="currentColor"/>
+  <circle cx="16.9" cy="15.8" r="0.22" fill="currentColor"/>
+  <circle cx="15.8" cy="17.1" r="0.22" fill="currentColor"/>
+
+</svg>`;

@@ -26,7 +26,7 @@ function renderRecipeLightbox(recipe, activeTab = "instructions") {
 
   openLightbox(
     `
-    <article>
+  <article>
     <section class="recipe-header">
       <div class="recipe-title">
         <h2>${recipe.name}</h2>
@@ -38,28 +38,25 @@ function renderRecipeLightbox(recipe, activeTab = "instructions") {
     <section class="recipe-meta">
         ${renderField("Zeit", recipe.time)}
         ${renderField("Portionen", recipe.servings)}
-        ${renderField("Backform", recipe.bakingShape)}
         ${renderField("Durchmesser", recipe.diameter)}
         ${renderField("Länge", recipe.length)}
         ${renderField("Breite", recipe.width)}
         ${renderField("Stückzahl", recipe.pieces)}
     </section>
     <section class="recipe-tabs">
-    <button
-  class="tab-btn ingredients ${activeTab === "ingredients" ? "active" : ""}"
->
-  Zutaten
-</button>
-<button
-  class="tab-btn instructions ${activeTab === "instructions" ? "active" : ""}"
->
-  Zubereitung
-</button>
-</section>
-<section class=" recipe-tab-container">
-${activeTab === "ingredients" ? recipe.ingredients : recipe.instructions}
-  </section>
-    </article>
+      <button
+        class="tab-btn ingredients ${activeTab === "ingredients" ? "active" : ""}">
+        Zutaten
+      </button>
+      <button
+        class="tab-btn instructions ${activeTab === "instructions" ? "active" : ""}">
+        Zubereitung
+      </button>
+    </section>
+    <section class=" recipe-tab-container">
+      ${activeTab === "ingredients" ? recipe.ingredients : recipe.instructions}
+    </section>
+  </article>
   `,
     recipe.category,
   );
