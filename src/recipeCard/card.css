@@ -63,9 +63,6 @@
 .recipe-content {
   flex: 1;
 }
-.recipe-content h3 {
-  margin: 0;
-}
 
 .lightbox-overlay {
   position: fixed;
@@ -78,19 +75,60 @@
   align-items: center;
   justify-content: center;
 }
+
+.lightbox-content {
+  width: 90%;
+  max-height: 90dvh;
+  background: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
 .lightbox-header {
+  padding: 1rem 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  border-radius: 1rem 1rem 0 0;
 }
-.lightbox-content {
-  padding: 1.5rem;
-  width: 90%;
-  background: var(--bg-secondary);
-  border-radius: 1rem;
-  max-height: 90vh;
+.lightbox-content.cooking .lightbox-header {
+  background-color: var(--bg-cooking-color);
+  border-bottom: 0.18rem solid var(--cooking-color);
+}
+.lightbox-content.baking .lightbox-header {
+  background-color: var(--bg-baking-color);
+  border-bottom: 0.18rem solid var(--baking-color);
+}
+.back-btn,
+.close-btn {
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.5rem;
+
+  background-color: transparent;
+
+  border: 0.1rem solid var(--accent-color);
+  color: var(--text-primary);
+}
+.lightbox-main {
+  flex: 1;
   overflow-y: auto;
+  padding: 1.5rem;
 }
+.lightbox-footer {
+  padding: 1rem 1.5rem;
+  border-radius: 0 0 1rem 1rem;
+}
+.lightbox-content.cooking .lightbox-footer {
+  background-color: var(--bg-cooking-color);
+  border-top: 0.18rem solid var(--cooking-color);
+}
+.lightbox-content.baking .lightbox-footer {
+  background-color: var(--bg-baking-color);
+  border-top: 0.18rem solid var(--baking-color);
+}
+
 .recipe-header {
   display: flex;
   justify-content: space-between;
@@ -126,14 +164,26 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem;
-  margin-top: 1rem;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  margin: 1.5rem 0;
+}
+.lightbox-content.cooking .recipe-meta {
+  border-top: 0.1rem solid var(--cooking-color);
+  border-bottom: 0.1rem solid var(--cooking-color);
+}
+
+.lightbox-content.baking .recipe-meta {
+  border-top: 0.1rem solid var(--baking-color);
+  border-bottom: 0.1rem solid var(--baking-color);
 }
 .recipe-meta p {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  color: var(--text-primary);
 }
+
 .meta-icon {
   display: inline-flex;
   align-items: center;
@@ -142,4 +192,28 @@
 .meta-icon svg {
   width: 1.5rem;
   height: 1.5rem;
+}
+.tab-btn {
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.75rem;
+  background-color: var(--bg-secondary);
+  cursor: pointer;
+}
+.lightbox-content.cooking .tab-btn {
+  border: 0.1rem solid var(--cooking-color);
+  color: var(--text-cooking-color);
+}
+
+.lightbox-content.cooking .tab-btn.active {
+  background-color: var(--bg-cooking-color);
+  font-weight: 600;
+}
+.lightbox-content.baking .tab-btn {
+  border: 0.1rem solid var(--baking-color);
+  color: var(--text-baking-color);
+}
+
+.lightbox-content.baking .tab-btn.active {
+  background-color: var(--bg-baking-color);
+  font-weight: 600;
 }
