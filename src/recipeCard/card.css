@@ -13,6 +13,9 @@
   align-items: center;
   cursor: pointer;
 }
+.recipe-card .recipe-meta {
+  min-height: 2.5rem;
+}
 .recipe-media svg {
   width: 3rem;
   height: 3rem;
@@ -62,6 +65,9 @@
 }
 .recipe-content {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .lightbox-overlay {
@@ -165,6 +171,8 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 1.5rem;
+}
+.lightbox-main .recipe-meta {
   padding: 1rem 0;
   margin: 1.5rem 0;
 }
@@ -216,4 +224,19 @@
 .lightbox-content.baking .tab-btn.active {
   background-color: var(--bg-baking-color);
   font-weight: 600;
+}
+.recipe-tabs {
+  padding-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  #recipes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: 1rem;
+  }
+
+  .recipe-card {
+    margin: 0;
+  }
 }
