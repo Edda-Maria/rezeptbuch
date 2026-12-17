@@ -1,5 +1,6 @@
 import { saveRecipe } from "../storage.js";
 import { cookingIcon, bakingIcon } from "../icons.js";
+import { showNotification } from "../notification.js";
 
 export function setupRecipeForm() {
   const formContainer = document.querySelector("#form-container");
@@ -116,6 +117,10 @@ export function setupRecipeForm() {
     saveRecipe(recipe);
     resetForm();
     hideForm();
+    showNotification(
+      `Rezept "${recipe.name}" erfolgreich gespeichert`,
+      document.querySelector("#save-notification"),
+    );
   });
 }
 
