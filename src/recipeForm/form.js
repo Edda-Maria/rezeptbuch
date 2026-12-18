@@ -57,6 +57,10 @@ export function setupRecipeForm() {
   const resetForm = () => {
     recipeForm.reset();
     resetCurrentCategory();
+    showNotification(
+      `Rezept Daten erfolgreich zurückgesetzt`,
+      document.querySelector("#reset-notification"),
+    );
   };
 
   categoryButtons.forEach((button) => {
