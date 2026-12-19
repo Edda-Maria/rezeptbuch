@@ -19,72 +19,157 @@ export function renderRecipes(recipes) {
   });
 }
 
-function renderField(label, value) {
-  return value ? `<p>${label}: ${value}</p>` : "";
+function renderImage(recipe, categoryIcon) {
+  if (recipe.image) {
+    const img = document.createElement("img");
+
+    img.src = recipe.image;
+    img.alt = recipe.name;
+
+    return img;
+  }
+
+  const placeholder = document.createElement("div");
+  placeholder.className = "recipe-placeholder";
+
+  placeholder.innerHTML = categoryIcon;
+
+  return placeholder;
 }
 
-function renderImage(recipe, categoryIcon) {
-  return recipe.image
-    ? `<img src="${recipe.image}" alt="${recipe.name}">`
-    : `<div class="recipe-placeholder">${categoryIcon}</div>`;
+function createMetaItem(icon, value, label) {
+  const item = document.createElement("p");
+
+  const iconWrap = document.createElement("span");
+  iconWrap.className = "meta-icon";
+  iconWrap.innerHTML = icon;
+
+  const labelSpan = document.createElement("span");
+  labelSpan.className = "sr-only";
+  labelSpan.textContent = `${label}: `;
+
+  const valueSpan = document.createElement("span");
+  valueSpan.textContent = value;
+
+  item.append(iconWrap, labelSpan, valueSpan);
+
+  return item;
 }
 
 function renderRecipeLightbox(recipe, activeTab = "instructions") {
   const categoryIcon = recipe.category === "cooking" ? cookingIcon : bakingIcon;
 
-  openLightbox(
-    `
-  <article>
-    <section class="recipe-header">
-      <div class="recipe-title">
-        <h2>${recipe.name}</h2>
-      </div>
-      <div class="recipe-visual">
-        ${renderImage(recipe, categoryIcon)}
-      </div>
-    </section>
-    <section class="recipe-meta">
-      ${recipe.time ? `<p aria-label="Zubereitungszeit ${recipe.time} Minuten"><span class="meta-icon">${iconTime}</span> ${recipe.time} min</p>` : ""}
-      ${recipe.servings ? `<p aria-label="Portionen ${recipe.servings} Personen"><span class="meta-icon">${iconServings}</span> ${recipe.servings} Personen</p>` : ""}
-      ${recipe.diameter ? `<p aria-label="Durchmesser Runde Backform ${recipe.diameter} Zentimeter"><span class="meta-icon">${iconShapeRound}</span> ${recipe.diameter} cm</p>` : ""}
-      ${
-        recipe.length && recipe.width
-          ? `<p aria-label="Länge Eckige Backform ${recipe.length} mal Breite ${recipe.width} Zentimeter">
-        <span class="meta-icon">${iconShapeSquare}</span>
-        ${recipe.length} × ${recipe.width} cm
+  const article = document.createElement("article");
 
-        </p>`
-          : ""
-      }
-      ${recipe.pieces ? `<p aria-label="Gebäck Menge"><span class="meta-icon">${iconShapePieces}</span> ${recipe.pieces} Stück</p>` : ""}
-    </section>
-    <section class="recipe-tabs">
-      <button
-        class="tab-btn ingredients ${activeTab === "ingredients" ? "active" : ""}">
-        Zutaten
-      </button>
-      <button
-        class="tab-btn instructions ${activeTab === "instructions" ? "active" : ""}">
-        Zubereitung
-      </button>
-    </section>
-    <section class=" recipe-tab-container">
-      ${activeTab === "ingredients" ? recipe.ingredients : recipe.instructions}
-    </section>
-  </article>
-  `,
-    recipe.category,
-  );
-  const ingredientsTab = document.querySelector(".ingredients");
+  // Header
+  const header = document.createElement("section");
+  header.className = "recipe-header";
 
-  const instructionsTab = document.querySelector(".instructions");
+  const titleWrap = document.createElement("div");
+  titleWrap.className = "recipe-title";
 
-  ingredientsTab?.addEventListener("click", () => {
-    renderRecipeLightbox(recipe, "ingredients");
+  const h2 = document.createElement("h2");
+  h2.textContent = recipe.name;
+  h2.id = "lightbox-recipe-title";
+
+  titleWrap.append(h2);
+
+  const visualWrap = document.createElement("div");
+  visualWrap.className = "recipe-visual";
+  visualWrap.append(renderImage(recipe, categoryIcon));
+
+  header.append(titleWrap, visualWrap);
+
+  // Metadaten
+  const meta = document.createElement("section");
+  meta.className = "recipe-meta";
+
+  if (recipe.time) {
+    meta.append(
+      createMetaItem(iconTime, `${recipe.time} min`, "Zubereitungszeit"),
+    );
+  }
+
+  if (recipe.servings) {
+    meta.append(
+      createMetaItem(iconServings, `${recipe.servings} Personen`, "Portionen"),
+    );
+  }
+
+  if (recipe.diameter) {
+    meta.append(
+      createMetaItem(
+        iconShapeRound,
+        `${recipe.diameter} cm`,
+        "Durchmesser der runden Backform",
+      ),
+    );
+  }
+
+  if (recipe.length && recipe.width) {
+    meta.append(
+      createMetaItem(
+        iconShapeSquare,
+        `${recipe.length} × ${recipe.width} cm`,
+        "Maße der eckigen Backform",
+      ),
+    );
+  }
+
+  if (recipe.pieces) {
+    meta.append(
+      createMetaItem(iconShapePieces, `${recipe.pieces} Stück`, "Gebäckmenge"),
+    );
+  }
+
+  // Navigation
+  const tabs = document.createElement("section");
+  tabs.className = "recipe-tabs";
+
+  const ingredientsBtn = document.createElement("button");
+  ingredientsBtn.type = "button";
+  ingredientsBtn.className = "tab-btn ingredients";
+  ingredientsBtn.textContent = "Zutaten";
+
+  const instructionsBtn = document.createElement("button");
+  instructionsBtn.type = "button";
+  instructionsBtn.className = "tab-btn instructions";
+  instructionsBtn.textContent = "Zubereitung";
+
+  tabs.append(ingredientsBtn, instructionsBtn);
+
+  // Inhalt
+  const tabContainer = document.createElement("section");
+  tabContainer.className = "recipe-tab-container";
+  tabContainer.id = "recipe-tab-content";
+
+  function showTab(tab) {
+    const isIngredients = tab === "ingredients";
+
+    ingredientsBtn.classList.toggle("active", isIngredients);
+    instructionsBtn.classList.toggle("active", !isIngredients);
+
+    ingredientsBtn.setAttribute("aria-pressed", String(isIngredients));
+    instructionsBtn.setAttribute("aria-pressed", String(!isIngredients));
+
+    const text = isIngredients ? recipe.ingredients : recipe.instructions;
+
+    tabContainer.textContent = text ?? "";
+  }
+
+  ingredientsBtn.addEventListener("click", () => {
+    showTab("ingredients");
   });
-  instructionsTab?.addEventListener("click", () => {
-    renderRecipeLightbox(recipe, "instructions");
+
+  instructionsBtn.addEventListener("click", () => {
+    showTab("instructions");
   });
+
+  showTab(activeTab);
+
+  article.append(header, meta, tabs, tabContainer);
+
+  openLightbox(article, recipe.category);
 }
 
 function createRecipeCard(recipe) {
@@ -92,35 +177,59 @@ function createRecipeCard(recipe) {
   card.tabIndex = 0;
   const categoryIcon = recipe.category === "cooking" ? cookingIcon : bakingIcon;
 
-  card.innerHTML = `
-  <article class="recipe-card ${recipe.category}">
-    <div class="recipe-content">
-     <h3>${recipe.name}</h3>
-     <div class="recipe-meta">
-        ${recipe.time ? `<p aria-label="Zubereitungszeit ${recipe.time} Minuten"><span class="meta-icon">${iconTime}</span> ${recipe.time} min</p>` : ""}</div>
-    </div>
-    <div class="recipe-media">
-      ${renderImage(recipe, categoryIcon)}
-      <button class="ingredients-btn">Zutaten</button>
+  const article = document.createElement("article");
+  article.className = `recipe-card ${recipe.category}`;
 
-    </article>
-  `;
+  const content = document.createElement("div");
+  content.className = "recipe-content";
+
+  const h3 = document.createElement("h3");
+  h3.textContent = recipe.name;
+
+  const meta = document.createElement("div");
+  meta.className = "recipe-meta";
+  if (recipe.time) {
+    meta.append(
+      createMetaItem(
+        iconTime,
+        `${recipe.time} min`,
+        `Zubereitungszeit ${recipe.time} Minuten`,
+      ),
+    );
+  }
+
+  content.append(h3, meta);
+
+  const media = document.createElement("div");
+  media.className = "recipe-media";
+
+  const ingredientsBtn = document.createElement("button");
+  ingredientsBtn.type = "button";
+  ingredientsBtn.className = "ingredients-btn";
+  ingredientsBtn.textContent = "Zutaten";
+
+  media.append(renderImage(recipe, categoryIcon), ingredientsBtn);
+  article.append(content, media);
+  card.append(article);
+
   card.addEventListener("click", () => {
     renderRecipeLightbox(recipe);
   });
+
   card.addEventListener("keydown", (event) => {
     if (event.target !== card) {
       return;
     }
-    if (event.key === "Enter") {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
       renderRecipeLightbox(recipe);
     }
   });
 
-  const ingredients = card.querySelector(".ingredients-btn");
-  ingredients.addEventListener("click", (event) => {
+  ingredientsBtn.addEventListener("click", (event) => {
     event.stopPropagation();
     renderRecipeLightbox(recipe, "ingredients");
   });
+
   return card;
 }
