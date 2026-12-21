@@ -13,15 +13,23 @@ export function setupRecipeForm() {
 
   const recipeNameInput = document.querySelector("#recipe-name");
   const recipeTimeInput = document.querySelector("#recipe-time");
-  const ingredientsInput = document.querySelector("#recipe-ingredients");
+  const ingredientsContainer = document.querySelector("#ingredients-container");
   const instructionsInput = document.querySelector("#recipe-instructions");
   const imageInput = document.querySelector("#recipe-image");
 
   const formIcon = document.querySelector("#form-icon");
 
-  if (!formContainer || !recipeForm || !closeButton || !resetButton) {
+  if (
+    !formContainer ||
+    !recipeForm ||
+    !closeButton ||
+    !resetButton ||
+    !ingredientsContainer
+  ) {
     return;
   }
+
+  ingredientsContainer.append(createIngredientRow());
 
   const hideForm = () => {
     formContainer.classList.add("hidden");
@@ -306,4 +314,58 @@ function renderForm(category) {
 
   title.textContent = "Rezept hinzufügen";
   categoryFields.innerHTML = "";
+}
+
+function createIngredientRow() {
+  const ingredientRow = document.createElement("div");
+  ingredientRow.classList.add("ingredient-row");
+
+  ingredientRow.innerHTML = `
+  <fieldset class="ingredient-fieldset">
+  <legend class="visually-hidden">Zutat 1</legend>
+    <label>
+      <span class="ingredient-label">Menge</span>
+      <input
+        type="number"
+        class="ingredient-amount form-fields"
+        min="0"
+        step="any"
+        required
+      />
+    </label>
+
+    <label>
+      <span class="ingredient-label">Einheit</span>
+      <select class="ingredient-unit form-fields">
+        <option value="">Keine</option>
+        <option value="g">g</option>
+        <option value="kg">kg</option>
+        <option value="ml">ml</option>
+        <option value="l">l</option>
+        <option value="TL">TL</option>
+        <option value="EL">EL</option>
+        <option value="Tasse">Tasse</option>
+        <option value="Prise">Prise</option>
+        <option value="Stück">Stück</option>
+        <option value="Bund">Bund</option>
+        <option value="Zehe">Zehe</option>
+      </select>
+    </label>
+
+    <label class="ingredient-name-field">
+      <span class="ingredient-label">Zutat</span>
+      <input
+        type="text"
+        class="ingredient-name form-fields"
+        required
+      />
+    </label>
+    <button type="button" class="remove-ingredient-button" aria-label="Zutat entfernen">
+      &times;
+    </button>
+  </fieldset>
+
+  `;
+
+  return ingredientRow;
 }
