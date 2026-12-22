@@ -116,7 +116,7 @@ export const bakingIcon = `
 `;
 
 export const dividerFloral = `
-    <svg style="fill: currentColor" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
+    <svg aria-hidden="true" style="fill: currentColor" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" 
 	 width="800px" height="800px" viewBox="0 0 165.27 165.27"
 	 xml:space="preserve">
 <g>

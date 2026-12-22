@@ -7,6 +7,7 @@ export function setupRecipeForm() {
   const recipeForm = document.querySelector("#recipe-form");
   const closeButton = document.querySelector("#close-form");
   const resetButton = document.querySelector("#reset-form");
+  const addIngredientButton = document.querySelector(".add-ingredient");
   const categoryButtons = document.querySelectorAll("[data-category]");
 
   let activeCategory = null;
@@ -30,6 +31,21 @@ export function setupRecipeForm() {
   }
 
   ingredientsContainer.append(createIngredientRow());
+
+  function updateIngredientLegends(container) {
+    const ingredientRows = container.querySelectorAll(".ingredient-fieldset");
+
+    ingredientRows.forEach((row, index) => {
+      const legend = row.querySelector("legend");
+      const ingredientName = row.querySelector(".ingredient-name");
+
+      const name = ingredientName.value.trim();
+
+      legend.textContent = name
+        ? `Zutat ${index + 1}: ${name}`
+        : `Zutat ${index + 1}`;
+    });
+  }
 
   const hideForm = () => {
     formContainer.classList.add("hidden");
@@ -90,6 +106,15 @@ export function setupRecipeForm() {
 
   resetButton.addEventListener("click", resetForm);
 
+  addIngredientButton.addEventListener("click", () => {
+    ingredientsContainer.append(createIngredientRow());
+    updateIngredientLegends(ingredientsContainer);
+  });
+  ingredientsContainer.addEventListener("input", (event) => {
+    if (event.target.matches(".ingredient-name")) {
+      updateIngredientLegends(ingredientsContainer);
+    }
+  });
   recipeForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -317,11 +342,10 @@ function renderForm(category) {
 }
 
 function createIngredientRow() {
-  const ingredientRow = document.createElement("div");
-  ingredientRow.classList.add("ingredient-row");
+  const ingredientRow = document.createElement("fieldset");
+  ingredientRow.classList.add("ingredient-fieldset");
 
   ingredientRow.innerHTML = `
-  <fieldset class="ingredient-fieldset">
   <legend class="visually-hidden">Zutat 1</legend>
     <label>
       <span class="ingredient-label">Menge</span>
@@ -363,8 +387,6 @@ function createIngredientRow() {
     <button type="button" class="remove-ingredient-button" aria-label="Zutat entfernen">
       &times;
     </button>
-  </fieldset>
-
   `;
 
   return ingredientRow;
