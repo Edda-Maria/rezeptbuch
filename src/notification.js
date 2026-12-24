@@ -3,19 +3,22 @@ import { gsap } from "gsap";
 export function showNotification(message, container) {
   if (!container) return;
 
+  const screenReaderStatus = document.getElementById("screenreader-status");
+  if (screenReaderStatus) {
+    screenReaderStatus.textContent = message;
+  }
+
   const notification = document.createElement("div");
 
   notification.classList.add("notification");
-  notification.setAttribute("role", "status");
-  notification.setAttribute("aria-live", "polite");
 
   notification.innerHTML = `
   <span class="notification-icon" aria-hidden="true"></span>
   <p class="notification-message"></p>
   `;
-  notification.querySelector(".notification-message").textContent = message;
-
   container.append(notification);
+
+  notification.querySelector(".notification-message").textContent = message;
 
   const icon = notification.querySelector(".notification-icon");
   const text = notification.querySelector(".notification-message");

@@ -106,10 +106,44 @@ export function setupRecipeForm() {
 
   resetButton.addEventListener("click", resetForm);
 
-  addIngredientButton.addEventListener("click", () => {
-    ingredientsContainer.append(createIngredientRow());
+  ingredientsContainer.addEventListener("click", (event) => {
+    const removeButton = event.target.closest(".remove-ingredient-button");
+
+    if (!removeButton) {
+      return;
+    }
+
+    const ingredientRows = ingredientsContainer.querySelectorAll(
+      ".ingredient-fieldset",
+    );
+
+    if (ingredientRows.length <= 1) {
+      return;
+    }
+
+    const ingredientRow = removeButton.closest(".ingredient-fieldset");
+    const remainingRow =
+      ingredientRow.nextElementSibling || ingredientRow.previousElementSibling;
+
+    ingredientRow.remove();
+
     updateIngredientLegends(ingredientsContainer);
+    if (ingredientsContainer.children.length === 1) {
+      addIngredientButton.focus();
+    } else {
+      remainingRow?.querySelector(".remove-ingredient-button")?.focus();
+    }
   });
+
+  addIngredientButton.addEventListener("click", () => {
+    const newIngredientRow = createIngredientRow();
+
+    ingredientsContainer.append(newIngredientRow);
+    updateIngredientLegends(ingredientsContainer);
+
+    newIngredientRow.querySelector(".ingredient-amount").focus();
+  });
+
   ingredientsContainer.addEventListener("input", (event) => {
     if (event.target.matches(".ingredient-name")) {
       updateIngredientLegends(ingredientsContainer);
@@ -351,7 +385,7 @@ function createIngredientRow() {
       <span class="ingredient-label">Menge</span>
       <input
         type="number"
-        class="ingredient-amount form-fields"
+        class="form-fields"
         min="0"
         step="any"
         required
@@ -360,14 +394,14 @@ function createIngredientRow() {
 
     <label>
       <span class="ingredient-label">Einheit</span>
-      <select class="ingredient-unit form-fields">
+      <select class="form-fields">
         <option value="">Keine</option>
-        <option value="g">g</option>
-        <option value="kg">kg</option>
-        <option value="ml">ml</option>
-        <option value="l">l</option>
-        <option value="TL">TL</option>
-        <option value="EL">EL</option>
+        <option value="g">Gramm (g)</option>
+        <option value="kg">Kilogramm (kg)</option>
+        <option value="ml">Milliliter (ml)</option>
+        <option value="l">Liter (l)</option>
+        <option value="TL">Teelöffel (TL)</option>
+        <option value="EL">Esslöffel (EL)</option>
         <option value="Tasse">Tasse</option>
         <option value="Prise">Prise</option>
         <option value="Stück">Stück</option>
@@ -380,7 +414,7 @@ function createIngredientRow() {
       <span class="ingredient-label">Zutat</span>
       <input
         type="text"
-        class="ingredient-name form-fields"
+        class="form-fields"
         required
       />
     </label>
