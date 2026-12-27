@@ -38,7 +38,6 @@ export function setupRecipeForm() {
     ingredientRows.forEach((row, index) => {
       const legend = row.querySelector("legend");
       const ingredientName = row.querySelector(".ingredient-name");
-
       const name = ingredientName.value.trim();
 
       legend.textContent = name
@@ -385,7 +384,7 @@ function createIngredientRow() {
       <span class="ingredient-label">Menge</span>
       <input
         type="number"
-        class="form-fields"
+        class="form-fields ingredient-amount"
         min="0"
         step="any"
         required
@@ -394,8 +393,8 @@ function createIngredientRow() {
 
     <label>
       <span class="ingredient-label">Einheit</span>
-      <select class="form-fields">
-        <option value="">Keine</option>
+      <select class="form-fields ingredient-unit" required>
+        <option value="none*">Keine Einheit</option>
         <option value="g">Gramm (g)</option>
         <option value="kg">Kilogramm (kg)</option>
         <option value="ml">Milliliter (ml)</option>
@@ -414,7 +413,7 @@ function createIngredientRow() {
       <span class="ingredient-label">Zutat</span>
       <input
         type="text"
-        class="form-fields"
+        class="form-fields  ingredient-name"
         required
       />
     </label>
