@@ -162,6 +162,21 @@ export function setupRecipeForm() {
     const lengthInput = document.querySelector("#length");
     const widthInput = document.querySelector("#width");
     const piecesInput = document.querySelector("#pieces");
+    const ingredientRows = ingredientsContainer.querySelectorAll(
+      ".ingredient-fieldset",
+    );
+
+    const ingredients = Array.from(ingredientRows).map((row) => {
+      const amountInput = row.querySelector(".ingredient-amount");
+      const unitSelect = row.querySelector(".ingredient-unit");
+      const nameInput = row.querySelector(".ingredient-name");
+
+      return {
+        amount: Number(amountInput.value),
+        unit: unitSelect.value,
+        name: nameInput.value.trim(),
+      };
+    });
 
     const recipe = {
       name: recipeNameInput.value,
@@ -179,7 +194,7 @@ export function setupRecipeForm() {
       length: lengthInput ? lengthInput.value : null,
       width: widthInput ? widthInput.value : null,
       pieces: piecesInput ? piecesInput.value : null,
-      ingredients: ingredientsInput.value,
+      ingredients: ingredients,
       instructions: instructionsInput.value,
       image: imageInput ? imageInput.files[0] : null,
     };
