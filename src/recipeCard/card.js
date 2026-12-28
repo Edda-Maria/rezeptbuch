@@ -152,9 +152,27 @@ function renderRecipeLightbox(recipe, activeTab = "instructions") {
     ingredientsBtn.setAttribute("aria-pressed", String(isIngredients));
     instructionsBtn.setAttribute("aria-pressed", String(!isIngredients));
 
-    const text = isIngredients ? recipe.ingredients : recipe.instructions;
+    tabContainer.replaceChildren();
 
-    tabContainer.textContent = text ?? "";
+    if (isIngredients) {
+      const ingredientList = document.createElement("ul");
+
+      recipe.ingredients.forEach((ingredient) => {
+        const listItem = document.createElement("li");
+
+        const unit = ingredient.unit === "none" ? "" : ingredient.unit;
+
+        listItem.textContent = [ingredient.amount, unit, ingredient.name]
+          .filter((value) => value !== "")
+          .join(" ");
+
+        ingredientList.append(listItem);
+      });
+
+      tabContainer.append(ingredientList);
+    } else {
+      tabContainer.textContent = recipe.instructions ?? "";
+    }
   }
 
   ingredientsBtn.addEventListener("click", () => {

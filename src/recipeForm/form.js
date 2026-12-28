@@ -409,7 +409,7 @@ function createIngredientRow() {
     <label>
       <span class="ingredient-label">Einheit</span>
       <select class="form-fields ingredient-unit" required>
-        <option value="none*">Keine Einheit</option>
+        <option value="none">Keine Einheit</option>
         <option value="g">Gramm (g)</option>
         <option value="kg">Kilogramm (kg)</option>
         <option value="ml">Milliliter (ml)</option>
