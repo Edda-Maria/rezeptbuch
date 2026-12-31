@@ -47,11 +47,15 @@ export function setupRecipeForm() {
   }
 
   const hideForm = () => {
+    const activeButton = [...categoryButtons].find((button) =>
+      button.classList.contains("is-active"),
+    );
     formContainer.classList.add("hidden");
     categoryButtons.forEach((button) => {
       button.setAttribute("aria-expanded", "false");
       button.classList.remove("is-active");
     });
+    activeButton?.focus();
   };
 
   const showForm = (activeButton) => {
@@ -79,6 +83,7 @@ export function setupRecipeForm() {
 
   const resetForm = () => {
     recipeForm.reset();
+    ingredientsContainer.replaceChildren(createIngredientRow());
     resetCurrentCategory();
     showNotification(
       `Rezept Daten erfolgreich zurückgesetzt`,
@@ -121,6 +126,8 @@ export function setupRecipeForm() {
     }
 
     const ingredientRow = removeButton.closest(".ingredient-fieldset");
+    const ingredientLegend = ingredientRow.querySelector("legend").textContent;
+
     const remainingRow =
       ingredientRow.nextElementSibling || ingredientRow.previousElementSibling;
 
@@ -131,6 +138,11 @@ export function setupRecipeForm() {
       addIngredientButton.focus();
     } else {
       remainingRow?.querySelector(".remove-ingredient-button")?.focus();
+    }
+    const screenReaderStatus = document.querySelector("#screenreader-status");
+
+    if (screenReaderStatus) {
+      screenReaderStatus.textContent = `${ingredientLegend} wurde gelöscht.`;
     }
   });
 
@@ -408,7 +420,7 @@ function createIngredientRow() {
 
     <label>
       <span class="ingredient-label">Einheit</span>
-      <select class="form-fields ingredient-unit" required>
+      <select class="form-fields ingredient-unit">
         <option value="none">Keine Einheit</option>
         <option value="g">Gramm (g)</option>
         <option value="kg">Kilogramm (kg)</option>

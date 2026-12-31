@@ -56,7 +56,7 @@ function createMetaItem(icon, value, label) {
   return item;
 }
 
-function renderRecipeLightbox(recipe, activeTab = "instructions") {
+function renderRecipeLightbox(recipe) {
   const categoryIcon = recipe.category === "cooking" ? cookingIcon : bakingIcon;
 
   const article = document.createElement("article");
@@ -183,7 +183,7 @@ function renderRecipeLightbox(recipe, activeTab = "instructions") {
     showTab("instructions");
   });
 
-  showTab(activeTab);
+  showTab("ingredients");
 
   article.append(header, meta, tabs, tabContainer);
 
@@ -192,11 +192,12 @@ function renderRecipeLightbox(recipe, activeTab = "instructions") {
 
 function createRecipeCard(recipe) {
   const card = document.createElement("li");
-  card.tabIndex = 0;
+
   const categoryIcon = recipe.category === "cooking" ? cookingIcon : bakingIcon;
 
-  const article = document.createElement("article");
-  article.className = `recipe-card ${recipe.category}`;
+  const cardButton = document.createElement("button");
+  cardButton.type = "button";
+  cardButton.className = `recipe-card ${recipe.category}`;
 
   const content = document.createElement("div");
   content.className = "recipe-content";
@@ -208,11 +209,7 @@ function createRecipeCard(recipe) {
   meta.className = "recipe-meta";
   if (recipe.time) {
     meta.append(
-      createMetaItem(
-        iconTime,
-        `${recipe.time} min`,
-        `Zubereitungszeit ${recipe.time} Minuten`,
-      ),
+      createMetaItem(iconTime, `${recipe.time} min`, `Zubereitungszeit`),
     );
   }
 
@@ -221,32 +218,12 @@ function createRecipeCard(recipe) {
   const media = document.createElement("div");
   media.className = "recipe-media";
 
-  const ingredientsBtn = document.createElement("button");
-  ingredientsBtn.type = "button";
-  ingredientsBtn.className = "ingredients-btn";
-  ingredientsBtn.textContent = "Zutaten";
+  media.append(renderImage(recipe, categoryIcon));
+  cardButton.append(content, media);
+  card.append(cardButton);
 
-  media.append(renderImage(recipe, categoryIcon), ingredientsBtn);
-  article.append(content, media);
-  card.append(article);
-
-  card.addEventListener("click", () => {
+  cardButton.addEventListener("click", () => {
     renderRecipeLightbox(recipe);
-  });
-
-  card.addEventListener("keydown", (event) => {
-    if (event.target !== card) {
-      return;
-    }
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      renderRecipeLightbox(recipe);
-    }
-  });
-
-  ingredientsBtn.addEventListener("click", (event) => {
-    event.stopPropagation();
-    renderRecipeLightbox(recipe, "ingredients");
   });
 
   return card;

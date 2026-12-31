@@ -57,11 +57,11 @@
   flex-direction: column;
 }
 .cooking .form-label:has(+ :required)::after {
-  content: " *";
+  content: " *" / "";
   color: var(--cooking-color);
 }
 .baking .form-label:has(+ :required)::after {
-  content: " *";
+  content: " *" / "";
   color: var(--baking-color);
 }
 
@@ -71,12 +71,12 @@
   font-size: 0.75rem;
 }
 .cooking .form-section-heading::after {
-  content: " *";
+  content: " *" / "";
   color: var(--cooking-color);
 }
 
 .baking .form-section-heading::after {
-  content: " *";
+  content: " *" / "";
   color: var(--baking-color);
 }
 .form-group {
